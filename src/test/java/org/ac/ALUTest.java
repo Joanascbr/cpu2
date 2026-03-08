@@ -23,6 +23,24 @@ public class ALUTest extends Asserts {
     }
 
     @Test
+    public void or() {
+        assertOr(alu, 3, 4, 7);
+        assertFlags(alu, false, false, false, false);
+
+        assertOr(alu, 0, 0, 0);
+        assertFlags(alu, true, false, false, false);
+    }
+
+    @Test
+    public void xor() {
+        assertXor(alu, 3, 3, 0);
+        assertFlags(alu, true, false, false, false);
+
+        assertXor(alu, 3, 4, 7);
+        assertFlags(alu, false, false, false, false);
+    }
+
+    @Test
     public void and() {
         assertAnd(alu, 3, 4, 0);
         assertFlags(alu, true, false, false, false);
@@ -74,5 +92,23 @@ public class ALUTest extends Asserts {
 
         assertAdd(alu, -4, 4, 0);
         assertFlags(alu, true, true, false, false);
+    }
+
+    @Test
+    public void neg() {
+        assertNeg(alu, 1, -1);
+        assertFlags(alu, false, false, true, false);
+
+        assertNeg(alu, -1, 1);
+        assertFlags(alu, false, false, false, false);
+
+        assertNeg(alu, 0, 0);
+        assertFlags(alu, true, true, false, false);
+
+        assertNeg(alu, 127, -127);
+        assertFlags(alu, false, false, true, false);
+
+        assertNeg(alu, -128, -128);
+        assertFlags(alu, false, false, true, true);
     }
 }

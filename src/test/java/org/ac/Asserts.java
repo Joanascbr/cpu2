@@ -98,4 +98,35 @@ public class Asserts {
         assertEquals(negative, alu.negativeFlag());
         assertEquals(overflow, alu.overflowFlag());
     }
+
+    protected static void assertNeg(ALU alu, int value, int expected) {
+        Register r = new Register();
+        Register out = new Register();
+
+        r.set(value);
+        alu.neg(out, r);
+        assertRegister(out, expected);
+    }
+
+    protected static void assertOr(ALU alu, int value1, int value2, int expected) {
+        Register r1 = new Register();
+        Register r2 = new Register();
+        Register out = new Register();
+
+        r1.set(value1);
+        r2.set(value2);
+        alu.or(out, r1, r2);
+        assertRegister(out, expected);
+    }
+
+    protected static void assertXor(ALU alu, int value1, int value2, int expected) {
+        Register r1 = new Register();
+        Register r2 = new Register();
+        Register out = new Register();
+
+        r1.set(value1);
+        r2.set(value2);
+        alu.xor(out, r1, r2);
+        assertRegister(out, expected);
+    }
 }

@@ -81,20 +81,9 @@ public class ALU {
      */
     public void lsl(Register out, Register in, int n) {
         // TODO
-//        boolean carryOut = false;
-//        for(int i = 0; i < n; i++){
-//            boolean carryIn = false;
-//            carryOut = false;
-//            for(int j = out.getSize() - 1; j > 0; j--){
-//                carryOut = in.getBit(j);
-//                out.setBit(j, carryIn);
-//                carryIn = carryOut;
-//            }
+//        for  (int i = 0; i < out.getSize(); i++){
+//            out.setBit(i, false);
 //        }
-
-        for  (int i = 0; i < out.getSize(); i++){
-            out.setBit(i, false);
-        }
         if( n < out.getSize() ){
             for(int i = out.getSize() - 1; i >= n; i--){
                 if(in.getBit(i)){
@@ -116,14 +105,12 @@ public class ALU {
      */
     public void neg(Register out, Register in) {
         // TODO
+        Register temp = new Register();
+        Register notIn = new Register();
+        temp.set(1);
+        not (notIn, in);
+        add(out, notIn ,temp);
 
-
-        // fazer o not e o add com 1
-
-        checkFlags1(out);
-        checkFlags2(out);
-        checkFlags3(false);
-        checkFlags4(false, false);
     }
 
     /**
@@ -134,23 +121,13 @@ public class ALU {
         // TODO
         boolean carryIn = false;
         boolean carryOut = false;
-        boolean temResult = false;
-        for(int i = 0; i < out.getSize(); i++){
-            carryIn = carryOut;
-            if(in1.getBit(i) == in2.getBit(i)){
-                temResult = false;
-            }
-            if(temResult == carryIn){
-                temResult = true;
-
-            }
-            if (in2.getBit(i) && in1.getBit(i) || temResult && carryIn) {
-                carryOut = true;
-            }
-            else
-                carryOut = false;
-            out.setBit(i, temResult);
+        for (int i = out.getSize()-1; i >= 0; i--){
+            carryOut = (in1.getBit(i) & in2.getBit(i))| (carryIn & ((in2.getBit(i) ^ in1.getBit(i))));
+            out.setBit(i, in1.getBit(i) ^ in2.getBit(i) ^ carryIn);
+            if( i!= 0)
+                carryIn = carryOut;
         }
+
         checkFlags1(out);
         checkFlags2(out);
         checkFlags3(carryOut);
